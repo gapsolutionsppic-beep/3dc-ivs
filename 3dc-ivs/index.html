@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orders | Inventory System Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <header class="topbar">
+        <h1>Inventory System Management</h1>
+      </header>
+      <div class="content">
+        <div class="page-header">
+          <h2>Orders</h2>
+          <button class="btn btn-primary" id="btn-add-order">+ Add Order</button>
+        </div>
+
+        <div class="cards" id="summary-cards"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer Code</th>
+                <th>Items</th>
+                <th>Category</th>
+                <th>Order QTY</th>
+                <th>Department</th>
+                <th>Size (L x W) in</th>
+                <th>Combination</th>
+                <th>Status</th>
+                <th>Deadline</th>
+                <th>Remarks</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Order modal -->
+  <div class="modal-backdrop" id="order-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="order-modal-title">Add Order</h3>
+      </div>
+      <div class="modal-body">
+        <form id="order-form">
+          <input type="hidden" id="order-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Customer Code *</label>
+              <select id="f-customerCode" required></select>
+            </div>
+            <div class="form-group">
+              <label>Item *</label>
+              <select id="f-customerItemId" required></select>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <input id="f-category" disabled placeholder="Auto from item" />
+            </div>
+            <div class="form-group">
+              <label>Order QTY *</label>
+              <input id="f-orderQty" type="number" min="1" required />
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="f-status">
+                <option>Released</option>
+                <option>In-Process</option>
+                <option>FG</option>
+                <option>No RM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Deadline *</label>
+              <input id="f-deadline" type="date" required />
+            </div>
+            <div class="form-group full">
+              <label>Remarks</label>
+              <textarea id="f-remarks" rows="2"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('order-modal')">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-order">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

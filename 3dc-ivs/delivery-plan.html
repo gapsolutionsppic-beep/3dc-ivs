@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delivery Plan | Inventory System Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <header class="topbar">
+        <h1>Inventory System Management</h1>
+      </header>
+      <div class="content">
+        <div class="page-header">
+          <h2>Delivery Plan</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Deadline</th>
+                <th>Days Left</th>
+                <th>Customer</th>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Order QTY</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Process Progress</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="plan-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/delivery-plan.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Items | Inventory System Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar"></aside>
+    <main class="main">
+      <header class="topbar">
+        <h1>Inventory System Management</h1>
+      </header>
+      <div class="content">
+        <div class="page-header">
+          <h2>Customer Items</h2>
+          <button class="btn btn-primary" id="btn-add-item">+ Add Item</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer Code</th>
+                <th>Item Name</th>
+                <th>Print Color</th>
+                <th>Parts</th>
+                <th>QTY/Set</th>
+                <th>Department</th>
+                <th>Size (L x W) in</th>
+                <th>Combination</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="items-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="item-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="item-modal-title">Add Customer Item</h3>
+      </div>
+      <div class="modal-body">
+        <form id="item-form">
+          <input type="hidden" id="item-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Customer Code *</label>
+              <input id="f-customerCode" required />
+            </div>
+            <div class="form-group">
+              <label>Item Name *</label>
+              <input id="f-itemName" required />
+            </div>
+            <div class="form-group">
+              <label>Print Color *</label>
+              <input id="f-printColor" required />
+            </div>
+            <div class="form-group">
+              <label>Parts *</label>
+              <select id="f-parts" required></select>
+            </div>
+            <div class="form-group">
+              <label>QTY per Set *</label>
+              <input id="f-qtyPerSet" type="number" min="1" required />
+            </div>
+            <div class="form-group">
+              <label>Department</label>
+              <input id="f-department" disabled />
+            </div>
+            <div class="form-group">
+              <label>Paper Length (in)</label>
+              <input id="f-paperLength" type="text" placeholder="e.g. 10 1/2 or 10.5" />
+            </div>
+            <div class="form-group">
+              <label>Paper Width (in)</label>
+              <input id="f-paperWidth" type="text" placeholder="e.g. 8 3/4 or 8.75" />
+            </div>
+            <div class="form-group full">
+              <label>Combination</label>
+              <select id="f-paperCombination">
+                <option value="">— None —</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('item-modal')">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-item">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/customer-items.js"></script>
+</body>
+</html>
